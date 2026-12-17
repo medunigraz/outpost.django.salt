@@ -213,6 +213,9 @@ class System(models.Model):
     home_template = models.CharField(max_length=256, default="/home/{username}")
     same_group_id = models.BooleanField(default=True)
     same_group_name = models.BooleanField(default=True)
+    ldap = models.ForeignKey(
+        "idm.LDAPTarget", blank=True, null=True, on_delete=models.SET_NULL
+    )
 
     class Meta:
         ordering = ("name",)

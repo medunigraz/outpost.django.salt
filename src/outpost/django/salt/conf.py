@@ -14,6 +14,13 @@ class SaltAppConf(AppConf):
 -----END PGP PUBLIC KEY BLOCK-----
     """
     FILE_STORAGE = None
+    LDAP_ATTRIBUTE_MAP = {
+        "uidNumber": ["{user.pk}"],
+        "gidNumber": ["{user.pk}"],
+        "gecos": ["{user.displayname}"],
+        "homeDirectory": ["/home/{user.username}"],
+        "loginShell": ["/usr/sbin/nologin"],
+    }
 
     class Meta:
         prefix = "salt"

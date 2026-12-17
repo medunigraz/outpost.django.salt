@@ -31,3 +31,6 @@ default_section = "THIRDPARTY"
 
 [tool.setuptools_scm.scm.git]
 describe_command = "git describe --dirty --tags"
+
+[project.entry-points."outpost.django.idm.LDAPUser"]
+rfc2307 = "outpost.django.salt.plugins:rfc2307"
