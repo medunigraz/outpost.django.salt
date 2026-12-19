@@ -11,7 +11,7 @@ def rfc2307(target, username, usergroup):
     if not model:
         return
     try:
-        user = model.objects.get("person__username")
+        user = model.objects.get("person__username"=username)
     except model.DoesNotExist:
         return
     if not user.systemuser_set.filter(system__ldap=target).exists():
