@@ -1,3 +1,4 @@
+from .conf import settings
 from . import models
 
 
