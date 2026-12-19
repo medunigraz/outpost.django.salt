@@ -3,12 +3,11 @@ from . import models
 
 
 def rfc2307(target, username, usergroup):
-    model_map = {
+    model = {
         "BE": models.StaffUser,
         "S": models.StudentUser,
         "E": models.ExternalUser,
-    }
-    model = model_map.get(usergroup)
+    }.get(usergroup)
     if not model:
         return
     try:
